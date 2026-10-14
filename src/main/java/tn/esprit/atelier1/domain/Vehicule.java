@@ -3,6 +3,7 @@ package tn.esprit.atelier1.domain;
 import jakarta.persistence.*;
 import lombok.*;
 import java.math.BigDecimal;
+import java.util.Set;
 
 @Entity
 @Getter
@@ -10,6 +11,7 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@ToString
 public class Vehicule {
 
     @Id
@@ -27,4 +29,13 @@ public class Vehicule {
 
     @Enumerated(value = EnumType.STRING)
     private StatutVehicule statut;
+
+    @ManyToOne
+    Agence agence;
+
+    @ManyToMany
+    Set<Equipement> equipements;
+
+    @OneToMany(mappedBy = "vehicule")
+    Set<Reservation> reservations;
 }

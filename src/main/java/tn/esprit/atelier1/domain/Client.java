@@ -3,6 +3,7 @@ package tn.esprit.atelier1.domain;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Getter
@@ -22,4 +23,6 @@ public class Client {
     private String telephone;
     private String numPermis;
     private LocalDate dateInscription;
+    @OneToMany(mappedBy = "client", cascade = CascadeType.ALL)
+     List<Reservation> reservations;
 }

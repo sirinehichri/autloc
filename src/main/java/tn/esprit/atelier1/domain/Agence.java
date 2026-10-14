@@ -3,6 +3,9 @@ package tn.esprit.atelier1.domain;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.List;
+import java.util.Set;
+
 @Entity
 @Getter
 @Setter
@@ -19,4 +22,10 @@ public class Agence {
     private String ville;
     private String adresse;
     private String telephone;
+
+    @OneToMany(mappedBy = "Agence")
+    List<Vehicule> vehicules;
+
+    @OneToMany(mappedBy = "Agence")
+    List<Employe> employees;
 }
