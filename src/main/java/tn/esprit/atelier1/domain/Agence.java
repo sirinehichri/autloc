@@ -1,10 +1,11 @@
+
 package tn.esprit.atelier1.domain;
 
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 @Entity
 @Getter
@@ -23,9 +24,11 @@ public class Agence {
     private String adresse;
     private String telephone;
 
-    @OneToMany(mappedBy = "Agence")
-    List<Vehicule> vehicules;
+    @OneToMany(mappedBy = "agence")
+    @Builder.Default
+    private List<Vehicule> vehicules = new ArrayList<>();
 
-    @OneToMany(mappedBy = "Agence")
-    List<Employe> employees;
+    @OneToMany(mappedBy = "agence")
+    @Builder.Default
+    private List<Employe> employees = new ArrayList<>();
 }

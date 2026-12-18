@@ -1,7 +1,10 @@
+
 package tn.esprit.atelier1.domain;
 
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -18,7 +21,7 @@ public class Equipement {
 
     private String libelle;
 
-
     @ManyToMany(mappedBy = "equipements")
-    private List<Vehicule> vehicules;
+    @Builder.Default
+    private List<Vehicule> vehicules = new ArrayList<>();
 }

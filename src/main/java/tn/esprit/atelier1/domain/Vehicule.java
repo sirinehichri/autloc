@@ -1,8 +1,11 @@
+
 package tn.esprit.atelier1.domain;
 
 import jakarta.persistence.*;
 import lombok.*;
+
 import java.math.BigDecimal;
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -11,7 +14,6 @@ import java.util.Set;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@ToString
 public class Vehicule {
 
     @Id
@@ -22,20 +24,31 @@ public class Vehicule {
     private String marque;
     private String modele;
 
-    @Enumerated(value = EnumType.STRING)// les valeurs s'affiche en bd
+    @Enumerated(EnumType.STRING)
     private CategorieVehicule categorie;
 
     private BigDecimal tarifJournalier;
 
-    @Enumerated(value = EnumType.STRING)
+    @Enumerated(EnumType.STRING)
     private StatutVehicule statut;
 
     @ManyToOne
-    Agence agence;
+    @JoinColumn(name = "agence_id_agence")
+    @ToString.Exclude
+    private Agence agence;
 
     @ManyToMany
-    Set<Equipement> equipements;
+    @JoinTable(
+            name = "vehicule_equipement",
+            joinColumns = @JoinColumn(name = "id_vehicule"),
+            inverseJoinColumns = @JoinColumn(name = "id_equipement")
+    )
+    @Builder.Default
+    @ToString.Exclude
+    private Set<Equipement> equipements = new HashSet<>();
 
     @OneToMany(mappedBy = "vehicule")
-    Set<Reservation> reservations;
+    @Builder.Default
+    @ToString.Exclude
+    private Set<Reservation> reservations = new HashSet<>();
 }

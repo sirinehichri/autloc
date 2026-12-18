@@ -1,11 +1,20 @@
+
 package tn.esprit.atelier1.service;
 
-import tn.esprit.atelier1.domain.Vehicule;
+import tn.esprit.atelier1.web.dto.VehiculeRequestDTO;
+import tn.esprit.atelier1.web.dto.VehiculeResponseDTO;
+
 import java.util.List;
 
 public interface IVehiculeService {
-    List<Vehicule> getAllVehicules();
-    Vehicule addVehicule(Vehicule vehicule);
-    Vehicule getVehiculeById(Long id);
+
+    List<VehiculeResponseDTO> getAllVehicules();
+
+    VehiculeResponseDTO getVehiculeById(Long id);
+
+    VehiculeResponseDTO addVehicule(VehiculeRequestDTO vehiculeDTO);
+
+    VehiculeResponseDTO updateVehicule(Long id, VehiculeRequestDTO vehiculeDTO);
+
     void deleteVehicule(Long id);
 }
